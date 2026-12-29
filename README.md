@@ -4,7 +4,8 @@ Prayer times in your Mac's menu bar, for the Netherlands and Morocco.
 
 PrayerBar shows the next prayer and a countdown at the top of your screen. It calculates the times on your Mac, so it needs no account and no internet connection.
 
-![The PrayerBar panel](docs/panel.png)
+<img width="323" height="748" alt="image" src="https://github.com/user-attachments/assets/23589af0-39dd-4a28-8a5f-1bb68b5b3e82" />
+
 
 ## Features
 
@@ -14,9 +15,11 @@ PrayerBar shows the next prayer and a countdown at the top of your screen. It ca
 - **Your mosque's times:** adjust each prayer by a few minutes and add iqama times.
 - **Dutch and Moroccan cities**, each in its own local time. You can also enter your own coordinates.
 
-![The prayer card](docs/prayer-card.png)
+<img width="504" height="125" alt="image" src="https://github.com/user-attachments/assets/ad56623d-48c9-478d-8588-56e785a4c925" />
 
-![The adhkar card](docs/adhkar-card.png)
+
+<img width="240" height="102" alt="image" src="https://github.com/user-attachments/assets/02a238f4-ef3e-4f63-99ed-498184e4f7df" />
+
 
 ## Install
 
@@ -57,16 +60,7 @@ The cards are visible to others when you share your whole screen. Turn them off 
 
 ## How accurate are the times?
 
-**Always compare the times with your own mosque, especially when you are fasting.** These are calculations, not an official timetable.
-
-| | Netherlands (Diyanet) | Morocco (Habous) |
-| --- | --- | --- |
-| Fajr | 18° | 19° |
-| Sunrise | 7 min before the calculated sunrise | 3 min before |
-| Dhuhr | Solar noon + 5 min | Solar noon + 5 min |
-| Asr | Standard + 4 min | Standard |
-| Maghrib | Sunset + 7 min | Sunset + 5 min |
-| Isha | 16° | 17° |
+**Always compare the times with your own mosque, especially when you are fasting.** 
 
 - **Netherlands:** the angles and minutes were worked out by comparing with Diyanet's published 2026 tables. Outside summer, the times checked for Rotterdam, Schiedam and Amsterdam were within 1 minute.
 - **Dutch summer:** from late April to late August the nights are too short for the normal rule, so Fajr and Isha follow a limit measured from the same tables. Few summer days were checked, so expect differences of a few minutes.
@@ -78,7 +72,4 @@ The cards are visible to others when you share your whole screen. Turn them off 
 Everything is in `PrayerBar.swift`. Run `bash build.sh` again after a change. To add a city, add a line to `Country.all`. To add a dhikr, add one to `Dhikr.all`.
 
 ## About
-
-PrayerBar is an independent project. It is not connected to Mawaqit, Diyanet or the Moroccan Ministry of Habous, and it does not use their services. The code was written with the help of Claude.
-
-Released under the [MIT License](LICENSE).
+feel free to customize it or suggest any improvements  
