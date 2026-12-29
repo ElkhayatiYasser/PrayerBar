@@ -3,6 +3,7 @@
 import SwiftUI
 import AppKit
 import UserNotifications
+import ServiceManagement
 
 // MARK: - Prayer times
 
@@ -312,6 +313,8 @@ struct Prefs: Codable, Equatable {
 final class Model: NSObject, ObservableObject, UNUserNotificationCenterDelegate {
     @Published var now = Date()
     @Published var showSettings = false
+    @Published var startsAtLogin = SMAppService.mainApp.status == .enabled
+    @Published var loginNote = ""
     @Published var prefs = Prefs.load() {
         didSet {
             guard prefs != oldValue else { return }
@@ -410,6 +413,30 @@ final class Model: NSObject, ObservableObject, UNUserNotificationCenterDelegate 
             CardPresenter.prayer.show(size: NSSize(width: 500, height: 120), corner: false, seconds: seconds) { close in
                 AnyView(CardView(content: content, close: close))
             }
+        }
+    }
+
+    /// Reads the switch again, because it can also be changed in System Settings.
+    func refreshLogin() {
+        startsAtLogin = SMAppService.mainApp.status == .enabled
+        if startsAtLogin { loginNote = "" }
+    }
+
+    func setStartAtLogin(_ on: Bool) {
+        loginNote = ""
+        do {
+            if on {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            loginNote = "That didn't work: \(error.localizedDescription)"
+        }
+        refreshLogin()
+        if on && SMAppService.mainApp.status == .requiresApproval {
+            loginNote = "Turn on PrayerBar in System Settings > General > Login Items."
+            SMAppService.openSystemSettingsLoginItems()
         }
     }
 
@@ -651,11 +678,17 @@ struct PanelView: View {
             Divider()
             if model.showSettings {
                 SettingsPanel(prefs: $model.prefs, testCard: { model.showTestCard() },
-                              testDhikr: { model.showDhikr() })
+                              testDhikr: { model.showDhikr() },
+                              startsAtLogin: Binding(get: { model.startsAtLogin },
+                                                     set: { model.setStartAtLogin($0) }),
+                              loginNote: model.loginNote)
                 Divider()
             }
             HStack {
-                Button(model.showSettings ? "Hide settings" : "Settings") { model.showSettings.toggle() }
+                Button(model.showSettings ? "Hide settings" : "Settings") {
+                    model.refreshLogin()
+                    model.showSettings.toggle()
+                }
                 Spacer()
                 Button("Quit") { NSApplication.shared.terminate(nil) }
             }
@@ -689,6 +722,8 @@ struct SettingsPanel: View {
     @Binding var prefs: Prefs
     let testCard: () -> Void
     let testDhikr: () -> Void
+    @Binding var startsAtLogin: Bool
+    let loginNote: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -712,6 +747,11 @@ struct SettingsPanel: View {
             }
             if prefs.methodName != Method.diyanet {
                 Toggle("Hanafi Asr (later)", isOn: $prefs.hanafiAsr)
+            }
+            Toggle("Start with my Mac", isOn: $startsAtLogin)
+            if !loginNote.isEmpty {
+                Text(loginNote).font(.caption).foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Toggle("Normal notification", isOn: $prefs.notify)
             HStack {

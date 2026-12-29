@@ -40,7 +40,7 @@ You need macOS 13 or newer.
 
 The script builds the app, puts it in Applications and opens it. Look for the next prayer at the top right of your screen.
 
-To start it with your Mac, add PrayerBar in **System Settings > General > Login Items**.
+To open it each time you log in, click the prayer time, then **Settings**, and turn on **Start with my Mac**.
 
 ## Settings
 
@@ -50,6 +50,7 @@ Click the prayer time in the menu bar, then **Settings**.
 | --- | --- |
 | City | Choosing a city also picks its country's method and local time. The app starts with Rotterdam. |
 | Method | Diyanet, Habous, Muslim World League, Egyptian Authority, ISNA, France or Umm al-Qura |
+| Start with my Mac | Opens PrayerBar when you log in |
 | Normal notification | A standard macOS notification at prayer time |
 | Color card on screen | The large card at prayer time |
 | Extra card before | An early reminder, 5 to 30 minutes ahead |

@@ -20,7 +20,7 @@ cat > "$APP/Contents/Info.plist" <<'P'
   <key>CFBundleExecutable</key><string>PrayerBar</string>
   <key>CFBundleIdentifier</key><string>local.prayerbar.app</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.5</string>
+  <key>CFBundleShortVersionString</key><string>0.6</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
